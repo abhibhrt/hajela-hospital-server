@@ -24,6 +24,11 @@ const storySchema = new mongoose.Schema(
     expireAt: {
       type: Date,
       required: true
+    },
+    caption: {
+      type: String,
+      trim: true,
+      maxlength: 200
     }
   },
   { timestamps: true }

@@ -11,7 +11,8 @@ export const uploadPhoto = async (req, res) => {
         const newPhoto = new Gallery({
             caption: req.body.caption || '',
             url: result.secure_url,
-            public_id: result.public_id
+            public_id: result.public_id,
+            description: req.body.description || ''
         });
 
         await newPhoto.save();
@@ -35,12 +36,12 @@ export const getAllPhotos = async (req, res) => {
 export const updateCaption = async (req, res) => {
     try {
         const { id } = req.params;
-        const { caption } = req.body;
+        const { caption, description } = req.body;
 
-        const parsed = photoValidation.safeParse({ caption });
+        const parsed = photoValidation.safeParse({ caption, description });
         if (!parsed.success) return res.status(400).json({ message: parsed.error.errors[0].message });
 
-        const updated = await Gallery.findByIdAndUpdate(id, { caption }, { new: true });
+        const updated = await Gallery.findByIdAndUpdate(id, { caption, description }, { new: true });
         if (!updated) return res.status(404).json({ message: 'photo not found' });
 
         res.json(updated);

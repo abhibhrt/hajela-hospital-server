@@ -13,4 +13,9 @@ export const photoValidation = z.object({
         .string()
         .min(1, 'public id is required')
         .trim()
+        .optional(),
+    description: z
+        .string()
+        .max(500, 'description must be less than 500 characters')
+        .optional()
 });

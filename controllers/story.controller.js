@@ -16,7 +16,8 @@ export const uploadStory = async (req, res) => {
             url: result.secure_url,
             public_id: result.public_id,
             resource_type: result.resource_type || 'image',
-            expireAt
+            expireAt,
+            caption: req.body.caption || ''
         });
 
         await story.save();

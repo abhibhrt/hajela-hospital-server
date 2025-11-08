@@ -15,7 +15,7 @@ import storyRoutes from './routes/story.route.js';
 
 dotenv.config(); 
 
-const app = express();
+const app = express(); 
 
 // middlewares
 app.use(helmet());

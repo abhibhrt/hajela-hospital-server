@@ -13,4 +13,9 @@ export const statusValidation = z.object({
   expireAt: z.coerce
     .date()
     .refine(d => d > new Date(), { message: 'expiration date must be in the future' })
+    .optional(),
+  caption: z
+    .string()
+    .max(200, 'caption must be less than 200 characters')
+    .optional()
 });

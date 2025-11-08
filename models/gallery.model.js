@@ -17,9 +17,10 @@ const gallerySchema = new mongoose.Schema(
             required: true,
             trim: true
         },
-        uploadedAt: {
-            type: Date,
-            default: Date.now
+        description: {
+            type: String,
+            trim: true,
+            maxlength: 500
         }
     },
     { timestamps: true }

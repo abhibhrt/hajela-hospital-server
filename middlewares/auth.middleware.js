@@ -12,7 +12,7 @@ const adminAccess = (req, res, next) => {
         if (!decoded || decoded.role !== 'admin')
             return res.status(403).json({ success: false, message: 'forbidden' });
 
-        req.admin = decoded;
+        req.admin = decoded; 
         next();
     } catch (err) {
         console.error('admin access error', err.message);
