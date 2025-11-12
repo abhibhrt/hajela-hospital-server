@@ -18,7 +18,7 @@ export const uploadBufferToCloudinary = (buffer, options = {}) => {
         { resource_type: 'auto', folder: options.folder || 'gallery', ...options },
         (error, result) => {
           if (error) return reject(error);
-          resolve(result);
+          resolve(result); 
         }
       );
       streamifier.createReadStream(buffer).pipe(stream);
