@@ -9,9 +9,10 @@ export const uploadPhoto = async (req, res) => {
 
         const result = await uploadBufferToCloudinary(req.file.buffer, { folder: 'gallery' });
         const newPhoto = new Gallery({
-            caption: req.body.caption || '',
             url: result.secure_url,
             public_id: result.public_id,
+            category: req.body.category || '',
+            caption: req.body.caption || '',
             description: req.body.description || ''
         });
 
@@ -36,12 +37,12 @@ export const getAllPhotos = async (req, res) => {
 export const updateCaption = async (req, res) => {
     try {
         const { id } = req.params;
-        const { caption, description } = req.body;
-
-        const parsed = photoValidation.safeParse({ caption, description });
+        const { category, caption, description } = req.body;
+        const parsed = photoValidation.safeParse({ category, caption, description });
+        console.log(parsed)
         if (!parsed.success) return res.status(400).json({ message: parsed.error.errors[0].message });
 
-        const updated = await Gallery.findByIdAndUpdate(id, { caption, description }, { new: true });
+        const updated = await Gallery.findByIdAndUpdate(id, { category, caption, description }, { new: true });
         if (!updated) return res.status(404).json({ message: 'photo not found' });
 
         res.json(updated);
